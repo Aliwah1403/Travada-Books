@@ -82,7 +82,7 @@ export default function GuideDetail({ params }: Route.ComponentProps) {
         tag={frontmatter.tag}
         tocKey={entry.slug}
         byline={[
-          "By Travada Systems",
+          "By the Travada Books team",
           <>
             {frontmatter.updatedAt ? "Updated" : "Published"} <time dateTime={date}>{formatDate(date)}</time>
           </>,

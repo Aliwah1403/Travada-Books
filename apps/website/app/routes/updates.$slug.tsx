@@ -96,7 +96,7 @@ export default function UpdateDetail({ params }: Route.ComponentProps) {
                 </>,
               ]
             : []),
-          "By Travada Systems",
+          "By the Travada Books team",
           ...(readTime ? [`${readTime} min read`] : []),
         ]}
       >
