@@ -6,6 +6,20 @@ import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "~/data/site"
 
 const DEFAULT_OG_IMAGE = "/og/auto/default.png"
 const ORG_LOGO_PATH = "/web-app-manifest-512x512.png"
+const ORGANIZATION_ID = `${SITE_URL}/#organization`
+
+// Travada, the company behind Books and Travada Systems (fleet software, a
+// different product). Its @id is the one travadasys.com's own Organization
+// JSON-LD uses, so search engines tie the two sites to one parent without
+// mistaking Books for Systems. Only profiles that exist go in sameAs.
+const PARENT_ORGANIZATION = {
+  "@type": "Organization",
+  "@id": "https://www.travadasys.com/#organization",
+  name: "Travada Systems",
+  alternateName: "Travada",
+  url: "https://www.travadasys.com",
+  sameAs: ["https://www.linkedin.com/company/travada/"],
+}
 
 // Root canonicalises to "https://travadabooks.com/" (trailing slash); every
 // other route canonicalises without one, e.g. "https://travadabooks.com/invoicing".
@@ -78,10 +92,17 @@ export function organizationJsonLd(): MetaDescriptor {
     "script:ld+json": {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": ORGANIZATION_ID,
       name: SITE_NAME,
+      // Books has no social profiles of its own yet, so no sameAs here: add
+      // them as they're created (LinkedIn page, X, Crunchbase, G2).
+      alternateName: "TravadaBooks",
+      description:
+        "Travada Books is invoicing and bookkeeping software for freelancers and small businesses, made by Travada. It is a separate product from Travada Systems.",
       url: SITE_URL,
       logo: absoluteUrl(ORG_LOGO_PATH),
       email: CONTACT_EMAIL,
+      parentOrganization: PARENT_ORGANIZATION,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Nairobi",
@@ -183,6 +204,7 @@ export function articleJsonLd({
       image: absoluteUrl(image),
       publisher: {
         "@type": "Organization",
+        "@id": ORGANIZATION_ID,
         name: SITE_NAME,
         url: SITE_URL,
         logo: {
@@ -190,11 +212,9 @@ export function articleJsonLd({
           url: absoluteUrl(ORG_LOGO_PATH),
         },
       },
-      author: {
-        "@type": "Organization",
-        name: "Travada Systems",
-        url: SITE_URL,
-      },
+      // Books itself, not "Travada Systems": that name with Books' URL told
+      // search engines the two were one product.
+      author: { "@type": "Organization", "@id": ORGANIZATION_ID, name: SITE_NAME, url: SITE_URL },
     },
   }
 }

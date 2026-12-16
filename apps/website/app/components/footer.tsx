@@ -74,6 +74,10 @@ export function Footer() {
           )}
         >
           <span>© {new Date().getFullYear()} Travada Systems. All rights reserved.</span>
+          {/* Ties Books to its parent for people and search engines; see PARENT_ORGANIZATION in lib/seo.ts. */}
+          <a href="https://www.travadasys.com" className="transition-colors fine-hover:text-ink">
+            Part of Travada · travadasys.com
+          </a>
           <span>Made in Nairobi</span>
         </div>
       </div>
