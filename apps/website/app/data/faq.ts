@@ -121,14 +121,14 @@ export const STATEMENT_IMPORT_FAQ_ITEMS: FaqItem[] = [
 export const INBOX_FAQ_ITEMS: FaqItem[] = [
   {
     id: "which-providers",
-    question: "Which email providers can I connect?",
-    answer: "Outlook. If you use Gmail or another provider, forward your receipts to your Travada inbox address and they land in the same place.",
+    question: "Which email providers does it work with?",
+    answer: "Any of them. Every organisation gets its own Travada inbox address: forward receipts there from Gmail, Outlook or any other provider, or set up automatic forwarding, and they land in your Inbox.",
   },
   {
     id: "what-gets-read",
-    question: "What does Travada Books actually read in my inbox?",
+    question: "What does Travada Books keep from a forwarded email?",
     answer:
-      "Only PDF attachments on emails you didn't send yourself — nothing else is pulled in or stored, and access to your inbox is read-only. You can disconnect the account at any time.",
+      "Only the PDF attachments. The email itself isn't stored, and Travada Books never has access to your mailbox — it only sees what you forward.",
   },
   {
     id: "matching",
@@ -144,9 +144,9 @@ export const INBOX_FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: "forwarding",
-    question: "What if a receipt isn't in an inbox Travada Books can connect to?",
+    question: "What if a receipt isn't in my email?",
     answer:
-      "Every organisation gets its own Travada inbox address. Forward the email there directly and it's picked up the same way as a connected account.",
+      "Upload it. Drop a PDF or a photo into the Inbox and it's read and matched the same way as a forwarded one.",
   },
 ]
 

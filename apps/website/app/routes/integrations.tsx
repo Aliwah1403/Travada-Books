@@ -38,7 +38,7 @@ export function meta() {
 const REQUEST_ID = "request"
 
 const CATEGORY_BLURB: Record<IntegrationCategory, string> = {
-  Email: "Receipts and supplier invoices, pulled in from the inbox you already use.",
+  Email: "Receipts and supplier invoices, forwarded from the inbox you already use.",
   Imports: "The statements you already get, uploaded and sorted for you.",
   Payments: "Ways to get paid, on the roadmap and marked until they're ready.",
   Messaging: "Reach customers on the channel they already use.",
