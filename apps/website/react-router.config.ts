@@ -46,6 +46,16 @@ export default {
       ...Object.keys(OG_PAGES).map((key) => `/og/auto/${key}.png`),
       ...updates.map((slug) => `/og/auto/updates/${slug}.png`),
       ...guides.map((slug) => `/og/auto/guides/${slug}.png`),
+      // Matches only the `*` catch-all (routes/not-found.tsx). buildEnd moves
+      // it to build/client/404.html, which Vercel serves with HTTP 404 for any
+      // path that isn't a file in the build, so unknown URLs aren't soft 404s.
+      "/404",
     ]
+  },
+  async buildEnd({ reactRouterConfig }) {
+    const client = path.join(reactRouterConfig.buildDirectory, "client")
+    fs.renameSync(path.join(client, "404", "index.html"), path.join(client, "404.html"))
+    // Without the folder, /404 itself is a 404 too rather than a 200 page.
+    fs.rmSync(path.join(client, "404"), { recursive: true, force: true })
   },
 } satisfies Config
