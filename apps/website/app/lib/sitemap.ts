@@ -21,7 +21,6 @@ const CORE_STATIC_PATHS = [
   "/payments",
   "/integrations",
   "/invoice-generator",
-  "/midday-alternative",
   "/who-its-for",
   "/about",
   "/contact",

@@ -13,8 +13,9 @@ import { SectionHeading } from "~/components/site/section-heading"
 import { ogImage } from "~/lib/og"
 import { pageMeta } from "~/lib/seo"
 
-// Published 2026-12-16: indexable, in CORE_STATIC_PATHS (lib/sitemap.ts) and
-// public/llms.txt. Still no header or footer link.
+// Unlisted again (2026-12-16) while the owner rethinks comparison pages: no
+// header or footer link, `noindex` below, not in CORE_STATIC_PATHS
+// (lib/sitemap.ts) or public/llms.txt. To publish, undo all three.
 //
 // Every row in COMPARISON was checked against Midday's source and the Travada
 // app. When a feature ships, update the row and LAST_CHECKED together.
@@ -26,6 +27,7 @@ export function meta() {
       "A plain comparison of Travada Books and Midday, what we don't have yet, and how to bring your Midday export across.",
     path: "/midday-alternative",
     image: ogImage("midday-alternative"),
+    noindex: true,
   })
 }
 
@@ -116,7 +118,7 @@ const COMPARISON: ComparisonGroup[] = [
       {
         feature: "Receipts from email",
         midday: { status: "yes", note: "Gmail, Outlook or a forwarding address." },
-        travada: { status: "partly", note: "Outlook or a forwarding address. Gmail by forwarding only." },
+        travada: { status: "partly", note: "A forwarding address. No direct mailbox connection." },
       },
       { feature: "Vault for documents", midday: YES, travada: YES },
     ],
@@ -161,7 +163,7 @@ const MISSING: { title: string; body: string }[] = [
   { title: "AI assistant", body: "There's no assistant to ask questions yet." },
   { title: "Chat apps", body: "No Slack, Telegram or iMessage. WhatsApp is listed as coming soon." },
   { title: "Stripe", body: "Online payments run through Paystack and pay out in Kenya. Stripe is listed as coming soon." },
-  { title: "Direct Gmail connection", body: "Outlook connects directly. From Gmail, you forward receipts to your Travada inbox address." },
+  { title: "Mailbox connection", body: "No direct Gmail or Outlook connection. You forward receipts to your Travada inbox address." },
   { title: "API, CLI and MCP", body: "There's no public way to reach your data from your own code or AI tools yet." },
   { title: "Desktop app", body: "Travada Books runs in the browser." },
 ]
