@@ -13,25 +13,23 @@ import { SectionHeading } from "~/components/site/section-heading"
 import { ogImage } from "~/lib/og"
 import { pageMeta } from "~/lib/seo"
 
-// Unlisted while the owner decides whether to keep it: no header or footer
-// link, `noindex` below, and not in CORE_STATIC_PATHS (lib/sitemap.ts). To
-// publish, remove `noindex` here and add the path to CORE_STATIC_PATHS.
+// Published 2026-12-16: indexable, in CORE_STATIC_PATHS (lib/sitemap.ts) and
+// public/llms.txt. Still no header or footer link.
 //
 // Every row in COMPARISON was checked against Midday's source and the Travada
 // app. When a feature ships, update the row and LAST_CHECKED together.
 // eslint-disable-next-line react-refresh/only-export-components -- route module convention: meta + default component
 export function meta() {
   return pageMeta({
-    title: "Midday alternative — Travada Books",
+    title: "Midday Alternative for Small Businesses — Travada Books",
     description:
       "A plain comparison of Travada Books and Midday, what we don't have yet, and how to bring your Midday export across.",
     path: "/midday-alternative",
     image: ogImage("midday-alternative"),
-    noindex: true,
   })
 }
 
-const LAST_CHECKED = "1 November 2026"
+const LAST_CHECKED = "16 December 2026"
 const COMPARISON_ID = "comparison"
 const MOVING_ID = "moving-over"
 
@@ -131,7 +129,7 @@ const COMPARISON: ComparisonGroup[] = [
       { feature: "Team members", midday: YES, travada: YES },
       { feature: "Full data export", midday: YES, travada: YES },
       { feature: "Time tracking", midday: YES, travada: NO },
-      { feature: "Weekly insights", midday: YES, travada: NO },
+      { feature: "Weekly insights", midday: YES, travada: YES },
       { feature: "AI assistant", midday: YES, travada: NO },
     ],
   },
@@ -160,7 +158,7 @@ const MISSING: { title: string; body: string }[] = [
   { title: "Bank connections", body: "Nothing syncs from your bank. You upload a PDF or CSV statement when you want your transactions updated." },
   { title: "Time tracking", body: "There's no timer, timesheet or project tracking." },
   { title: "Accounting sync", body: "No Xero or QuickBooks connection. You can export CSV or Excel for your accountant." },
-  { title: "AI assistant", body: "There's no assistant to ask questions, and no weekly insights." },
+  { title: "AI assistant", body: "There's no assistant to ask questions yet." },
   { title: "Chat apps", body: "No Slack, Telegram or iMessage. WhatsApp is listed as coming soon." },
   { title: "Stripe", body: "Online payments run through Paystack and pay out in Kenya. Stripe is listed as coming soon." },
   { title: "Direct Gmail connection", body: "Outlook connects directly. From Gmail, you forward receipts to your Travada inbox address." },

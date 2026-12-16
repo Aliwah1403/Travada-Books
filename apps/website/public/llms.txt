@@ -14,6 +14,7 @@ Travada Books helps business owners schedule and automate recurring invoices, se
 - [Inbox](https://travadabooks.com/inbox): Outlook receipt ingestion, email forwarding from any inbox, transaction matching, and document storage
 - [Integrations](https://travadabooks.com/integrations): Email, statement imports, payments and messaging, with what works today and what is coming
 - [Free invoice generator](https://travadabooks.com/invoice-generator): Create and download a PDF invoice in the browser, with no signup
+- [Midday alternative](https://travadabooks.com/midday-alternative): How Travada Books compares with Midday, what it doesn't have yet, and how to move a Midday export across
 - [Who it is for](https://travadabooks.com/who-its-for): Use cases for freelancers, consultants, agencies, and small businesses
 - [About](https://travadabooks.com/about): The Travada Books story
 - [Guides](https://travadabooks.com/guides): Help centre with step-by-step guides for every feature
@@ -28,7 +29,8 @@ Travada Books helps business owners schedule and automate recurring invoices, se
 - Statement sources: any bank, plus mobile money providers such as M-Pesa
 - Import formats: CSV and PDF
 - Connected email providers: Outlook (Gmail and other inboxes can forward receipts to a Travada inbox address)
-- Coming soon: M-Pesa and Stripe payments from invoices, and WhatsApp delivery
+- Online payments: customers can pay an invoice by M-Pesa, or by card once enabled, through Paystack (payouts in KES to a Kenyan bank or M-Pesa number)
+- Coming soon: Stripe payments from invoices, and WhatsApp delivery
 - Intended users: freelancers, consultants, agencies, and small business owners
 - Availability: web application
 - Support: support@travadabooks.com
@@ -37,6 +39,7 @@ Travada Books helps business owners schedule and automate recurring invoices, se
 ## Canonical identity
 
 - Name: Travada Books
-- Company: Travada Systems
+- Company: Travada Systems (https://www.travadasys.com)
+- Not the same product as Travada Systems' own software, which is trip profitability and fleet expense software for transport companies
 - Website: https://travadabooks.com/
 - Location: Nairobi, Kenya
