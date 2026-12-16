@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { Navigate, useNavigate } from "react-router"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 import { formatDistanceToNow } from "date-fns"
@@ -33,6 +33,7 @@ import {
   syncInboxAccountNow,
   type InboxAccount,
 } from "@/lib/queries/inbox"
+import { OUTLOOK_CONNECT_ENABLED } from "@/lib/features"
 import { IntegrationIcon } from "@/components/settings/integration-icon"
 
 // Mirrors invoice-status-badge.tsx's {label, icon, className} + Badge shape —
@@ -128,6 +129,11 @@ export function OutlookIntegrationPage() {
     })
   }
 
+  // Outlook connect is hidden: with no existing account there is nothing to manage.
+  if (!OUTLOOK_CONNECT_ENABLED && !isLoading && accounts.length === 0) {
+    return <Navigate to="/settings/integrations" replace />
+  }
+
   return (
     <div className="flex flex-col gap-6">
       <Button
@@ -165,9 +171,11 @@ export function OutlookIntegrationPage() {
               <p className="text-xs text-muted-foreground">
                 Connect Outlook to start syncing receipts and invoices automatically.
               </p>
-              <Button size="sm" onClick={handleConnect} disabled={connecting}>
-                Connect Outlook
-              </Button>
+              {OUTLOOK_CONNECT_ENABLED && (
+                <Button size="sm" onClick={handleConnect} disabled={connecting}>
+                  Connect Outlook
+                </Button>
+              )}
             </CardContent>
           </Card>
         : <div className="flex flex-col gap-3">
@@ -196,14 +204,16 @@ export function OutlookIntegrationPage() {
                           </Button>
                         </>
                       : <>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={handleConnect}
-                            disabled={connecting}
-                          >
-                            Reconnect
-                          </Button>
+                          {OUTLOOK_CONNECT_ENABLED && (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={handleConnect}
+                              disabled={connecting}
+                            >
+                              Reconnect
+                            </Button>
+                          )}
                           <Button
                             variant="destructive"
                             size="sm"
@@ -220,6 +230,13 @@ export function OutlookIntegrationPage() {
                     Last synced {formatDistanceToNow(new Date(account.last_accessed))} ago
                   </p>
 
+                  {account.status === "disconnected" && !OUTLOOK_CONNECT_ENABLED && (
+                    <p className="text-[11px] text-muted-foreground">
+                      Outlook sync has stopped. Remove this account, or forward receipts to your Travada
+                      inbox address instead.
+                    </p>
+                  )}
+
                   {account.status === "disconnected" && account.error_message && (
                     <p className="text-[11px] text-destructive">{account.error_message}</p>
                   )}
@@ -227,14 +244,16 @@ export function OutlookIntegrationPage() {
               </Card>
             ))}
 
-            <button
-              type="button"
-              onClick={handleConnect}
-              disabled={connecting}
-              className="self-start text-xs text-muted-foreground underline-offset-4 hover:underline disabled:opacity-60"
-            >
-              + Connect another Outlook account
-            </button>
+            {OUTLOOK_CONNECT_ENABLED && (
+              <button
+                type="button"
+                onClick={handleConnect}
+                disabled={connecting}
+                className="self-start text-xs text-muted-foreground underline-offset-4 hover:underline disabled:opacity-60"
+              >
+                + Connect another Outlook account
+              </button>
+            )}
           </div>
         }
       </section>

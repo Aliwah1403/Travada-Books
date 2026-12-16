@@ -32,7 +32,7 @@ import {
 import { IntegrationIcon } from "@/components/settings/integration-icon"
 import { DisconnectPaystackDialog } from "@/components/settings/disconnect-paystack-dialog"
 import { usePaymentAccount } from "@/hooks/use-payment-account"
-import { GMAIL_CONNECT_ENABLED, PAYMENTS_ENABLED } from "@/lib/features"
+import { GMAIL_CONNECT_ENABLED, OUTLOOK_CONNECT_ENABLED, PAYMENTS_ENABLED } from "@/lib/features"
 import type { PaymentAccountStatus } from "@/lib/queries/payment-accounts"
 
 function GallerySkeletonCard() {
@@ -107,9 +107,10 @@ function ConnectedProviderCard({ provider }: { provider: ConnectedProvider }) {
     },
   })
 
-  // Gmail connect is paused: hide the card entirely unless the org already has
-  // a Gmail account to manage. Existing accounts get view/disconnect only.
-  const connectPaused = provider === "gmail" && !GMAIL_CONNECT_ENABLED
+  // Mailbox connections are hidden (lib/features.ts): no card at all unless
+  // the org already has an account for this provider to view or disconnect.
+  const connectPaused =
+    (provider === "gmail" && !GMAIL_CONNECT_ENABLED) || (provider === "outlook" && !OUTLOOK_CONNECT_ENABLED)
   if (connectPaused && (isLoading || accounts.length === 0)) {
     return null
   }
@@ -311,7 +312,7 @@ export function IntegrationsSettingsPage() {
       <div>
         <h2 className="text-sm font-semibold">Integrations</h2>
         <p className="text-xs text-muted-foreground mt-0.5">
-          Connect payment methods and communication channels — M-Pesa, Outlook, WhatsApp, and more.
+          Connect payment methods and communication channels — M-Pesa, WhatsApp, and more.
         </p>
       </div>
 

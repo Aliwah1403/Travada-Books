@@ -11,6 +11,10 @@ export const PAYMENTS_ENABLED = true;
 // PAYSTACK_SECRET_KEY is set on the edge functions.
 export const PAYSTACK_MOCK = false;
 
-// Direct Gmail sync is paused until Google's CASA security assessment is done.
-// Existing connected accounts can still sync/disconnect; no new connections.
+// Direct mailbox connections are hidden: Gmail never passed Google's CASA
+// assessment (too costly) and Outlook went unused while it cost money to run.
+// Receipts come in by forwarding or upload. An org that already has a
+// connected account still sees its card to view or disconnect it; no one can
+// start a new connection.
 export const GMAIL_CONNECT_ENABLED = false;
+export const OUTLOOK_CONNECT_ENABLED = false;
