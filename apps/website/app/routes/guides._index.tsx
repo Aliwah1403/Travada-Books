@@ -42,9 +42,9 @@ const PRESSABLE = "transition-colors active:opacity-80 fine-hover:bg-canvas"
 // eslint-disable-next-line react-refresh/only-export-components -- route module convention: meta + default component
 export function meta() {
   return pageMeta({
-    title: "Help Centre — How to Use Travada Books",
+    title: "Help Centre: How to Use Travada Books, Step by Step",
     description:
-      "Step-by-step help for Travada Books: set up your business, send invoices and quotes, import statements, record payments and manage your team. Plus longer guides on keeping business records.",
+      "Step-by-step help for Travada Books: set up your business, send invoices and quotes, import statements, record payments and manage your team.",
     path: "/guides",
     image: ogImage("guides"),
   })

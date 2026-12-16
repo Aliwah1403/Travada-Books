@@ -30,7 +30,7 @@ const PAGE_SIZE = 5
 // eslint-disable-next-line react-refresh/only-export-components -- route module convention: meta + default component
 export function meta() {
   return pageMeta({
-    title: "Changelog — Travada Books",
+    title: "Changelog: New Features and Fixes in Travada Books",
     description: "What's new in Travada Books: product updates and company news, newest first.",
     path: "/updates",
     image: ogImage("updates"),

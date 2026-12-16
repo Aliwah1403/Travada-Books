@@ -20,9 +20,9 @@ import { faqPageJsonLd, pageMeta } from "~/lib/seo"
 export function meta() {
   return [
     ...pageMeta({
-      title: "Inbox — Travada Books",
+      title: "Receipt Capture and Matching — Travada Books",
       description:
-        "Connect Outlook, or forward receipts from any inbox, and they get pulled in on their own, matched to the transaction they belong to, and kept in your Vault where you can search them later.",
+        "Connect Outlook or forward receipts from any inbox. Each one is pulled in on its own, matched to its transaction and kept in your Vault to search later.",
       path: "/inbox",
       image: "/og/inbox.png",
     }),

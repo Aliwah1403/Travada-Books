@@ -37,7 +37,7 @@ import { ogImage } from "~/lib/og"
 // eslint-disable-next-line react-refresh/only-export-components -- route module convention: meta + default component
 export function meta() {
   return pageMeta({
-    title: "Who it's for — Travada Books",
+    title: "For Freelancers, Agencies & Small Businesses — Travada Books",
     description:
       "Freelancers, retainer consultants, small business owners, agencies — if invoicing or bookkeeping is eating your week, Travada Books is for you.",
     path: "/who-its-for",

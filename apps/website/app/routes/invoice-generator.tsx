@@ -11,7 +11,7 @@ import { pageMeta } from "~/lib/seo"
 // eslint-disable-next-line react-refresh/only-export-components -- route module convention: meta + default component
 export function meta() {
   return pageMeta({
-    title: "Free Invoice Generator — Travada Books",
+    title: "Free Invoice Generator: Make a PDF Invoice — Travada Books",
     description:
       "Create an invoice and download it as a PDF. Free, with no signup, and your details stay in your browser.",
     path: "/invoice-generator",

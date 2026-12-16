@@ -10,7 +10,7 @@ import { pageMeta } from "~/lib/seo"
 // eslint-disable-next-line react-refresh/only-export-components -- route module convention: meta + default component
 export function meta() {
   return pageMeta({
-    title: `${frontmatter.title} — Travada Books`,
+    title: frontmatter.seoTitle ?? `${frontmatter.title} — Travada Books`,
     description: frontmatter.summary,
     path: "/legal/privacy",
     image: ogImage("legal-privacy"),

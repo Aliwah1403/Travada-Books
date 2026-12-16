@@ -33,7 +33,7 @@ export function meta({ params }: Route.MetaArgs) {
   const entry = findUpdate(modules, params.slug)
   if (!entry) {
     return pageMeta({
-      title: "Not found — Travada Books",
+      title: "Sorry, this page doesn't exist — Travada Books",
       description: "The page you're looking for doesn't exist or may have moved.",
       path: `/updates/${params.slug}`,
       noindex: true,
@@ -43,8 +43,8 @@ export function meta({ params }: Route.MetaArgs) {
   const image = frontmatter.image ?? ogImage(`updates/${entry.slug}`)
   return [
     ...pageMeta({
-      title: `${frontmatter.title} — Travada Books`,
-      description: frontmatter.summary,
+      title: frontmatter.seoTitle ?? `${frontmatter.title} — Travada Books`,
+      description: frontmatter.seoDescription ?? frontmatter.summary,
       path: `/updates/${entry.slug}`,
       image,
       type: "article",

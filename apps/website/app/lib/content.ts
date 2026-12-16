@@ -10,6 +10,10 @@ type MdxComponentProps = {
 export type Frontmatter = {
   title: string
   summary: string
+  /** Full <title> when "<title> — Travada Books" would be too short or long for search (40–60 characters). */
+  seoTitle?: string
+  /** Meta description when the summary runs past ~155 characters. */
+  seoDescription?: string
   publishedAt: string
   updatedAt?: string
   image?: string

@@ -21,9 +21,9 @@ import { faqPageJsonLd, pageMeta } from "~/lib/seo"
 export function meta() {
   return [
     ...pageMeta({
-      title: "Statement import — Travada Books",
+      title: "Import Bank and M-Pesa Statements — Travada Books",
       description:
-        "Upload a bank or mobile money statement, such as M-Pesa — CSV or PDF, from any provider — and Travada Books reads the columns, splits debit and credit, and sorts every transaction.",
+        "Upload a bank or mobile money statement, such as M-Pesa, as CSV or PDF from any provider. Travada Books reads the columns and sorts every transaction.",
       path: "/statement-import",
       image: "/og/statement-import.png",
     }),

@@ -19,7 +19,7 @@ import { ogImage } from "~/lib/og"
 export function meta() {
   return [
     ...pageMeta({
-      title: "Pricing — Travada Books",
+      title: "Pricing: Invoicing and Bookkeeping Plans — Travada Books",
       description:
         "Pricing for Travada Books is still being decided. Sign up free today — nothing changes until it's announced.",
       path: "/pricing",
