@@ -127,8 +127,8 @@ export function ToolMarquee({ className }: { className?: string }) {
   return (
     <div ref={ref} className={cn("relative perspective-[800px]", className)}>
       <p className="sr-only">
-        Works with email forwarding, and bank and mobile money statements (such as M-Pesa) as PDF or CSV. Stripe, WhatsApp and M-Pesa
-        payments are coming soon.
+        Works with email forwarding, bank and mobile money statements (such as M-Pesa) as PDF or CSV, and M-Pesa payments from the
+        invoice. Stripe and WhatsApp are coming soon.
       </p>
       <div
         aria-hidden="true"

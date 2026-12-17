@@ -57,10 +57,10 @@ export const INTEGRATIONS: Integration[] = [
   },
   {
     id: "mpesa",
-    name: "M-Pesa",
+    name: "M-Pesa payments",
     category: "Payments",
-    description: "Sync incoming payments and accept M-Pesa payments from invoices.",
-    status: "coming-soon",
+    description: "Customers in Kenya pay an invoice by M-Pesa from the invoice link, and it's marked paid for you.",
+    status: "available",
     Icon: MpesaIcon,
   },
   {
