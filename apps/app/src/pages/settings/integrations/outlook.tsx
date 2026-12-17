@@ -151,8 +151,9 @@ export function OutlookIntegrationPage() {
         <div>
           <h2 className="text-lg font-semibold">Outlook</h2>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Automatically pull receipts and invoices into your inbox from a connected Outlook
-            mailbox.
+            {OUTLOOK_CONNECT_ENABLED ?
+              `Automatically pull receipts and invoices into your inbox from a connected Outlook mailbox.`
+            : `Outlook sync is no longer available. Forward receipts to your Travada inbox address instead.`}
           </p>
         </div>
       </div>
@@ -192,9 +193,11 @@ export function OutlookIntegrationPage() {
                     <div className="flex shrink-0 items-center gap-2">
                       {account.status === "connected" ?
                         <>
-                          <Button variant="outline" size="sm" onClick={() => handleSync(account)}>
-                            Sync now
-                          </Button>
+                          {OUTLOOK_CONNECT_ENABLED && (
+                            <Button variant="outline" size="sm" onClick={() => handleSync(account)}>
+                              Sync now
+                            </Button>
+                          )}
                           <Button
                             variant="destructive"
                             size="sm"
@@ -230,10 +233,10 @@ export function OutlookIntegrationPage() {
                     Last synced {formatDistanceToNow(new Date(account.last_accessed))} ago
                   </p>
 
-                  {account.status === "disconnected" && !OUTLOOK_CONNECT_ENABLED && (
+                  {!OUTLOOK_CONNECT_ENABLED && (
                     <p className="text-[11px] text-muted-foreground">
-                      Outlook sync has stopped. Remove this account, or forward receipts to your Travada
-                      inbox address instead.
+                      Outlook sync has stopped. Documents already collected stay in your Inbox.
+                      Forward new receipts to your Travada inbox address instead.
                     </p>
                   )}
 
