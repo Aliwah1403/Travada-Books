@@ -14,12 +14,10 @@ An M-Pesa statement is a transaction record showing money received, money sent, 
 
 > **Not on M-Pesa?** M-Pesa is used in Kenya, and this guide uses it as the example. The same workflow works for other mobile money services, such as MTN MoMo, Airtel Money, Orange Money, bKash or GCash, and for bank statements. If your provider lets you download a CSV, or a PDF with selectable text, you can import it into Travada Books the same way.
 >
-> Before you import a CSV, check two things, because Travada Books can't be told which format a file uses:
+> Before you confirm a CSV import, check two things:
 >
-> - **Dates.** When a date could be read either way, Travada Books reads the day first, so `03/04/2026` becomes 3 April. If your statement puts the month first, as US statements do, change the dates to `YYYY-MM-DD` before importing.
-> - **Amounts.** A comma is read as a decimal point when there's no full stop after it, so `1,250` becomes 1.25. If amounts have a thousands separator but no decimals, remove the separator first.
->
-> The import screen shows how the first row will be read, so check that preview before you import.
+> - **Dates.** If your statement has dates that read both ways, like `03/04/2026`, the import screen asks whether the day or the month comes first. Pick the one your statement uses.
+> - **Amounts.** The import screen shows how the first row will come in, amount and sign included. If it looks wrong, cancel the import and check the file.
 
 ## The short version
 

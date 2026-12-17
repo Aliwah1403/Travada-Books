@@ -11,20 +11,8 @@ async function throwInvokeError(error: unknown): Promise<never> {
   throw error
 }
 
-export interface CsvMapping {
-  date?: string
-  description?: string
-  amount?: string
-  debit_column?: string
-  credit_column?: string
-  type?: string
-  counterparty?: string
-  category?: string
-  reference?: string
-  notes?: string
-  currency?: string
-  amount_sign?: boolean
-}
+import type { CsvMapping } from "@travada-books/core"
+export type { CsvMapping }
 
 export interface ExtractedDocument {
   date: string | null

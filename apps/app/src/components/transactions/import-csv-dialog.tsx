@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import Papa from "papaparse";
 import { toast } from "sonner";
 import {
@@ -24,6 +24,15 @@ import { cn } from "@travada-books/ui/lib/utils";
 import { useAuth } from "@/contexts/auth-context";
 import { useInvalidateTransactionQueries } from "@/hooks/use-invalidate-transaction-queries";
 import { suggestCsvMapping, type CsvMapping } from "@/lib/queries/ai";
+import {
+  detectCsvFormats,
+  mapCsvRow,
+  parseCsvAmount,
+  parseCsvDate,
+  type CsvFormats,
+  type CsvImportRow,
+  type DateOrder,
+} from "@travada-books/core";
 import { supabase } from "@/lib/supabase";
 import { uploadFileForImport } from "@/lib/queries/vault";
 import { showImportProgressToast } from "./import-progress-toast";
@@ -32,191 +41,17 @@ type ImportTab = "csv" | "pdf";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-type ParsedRow = {
-  id: string;
-  date: string;
-  name: string;
-  counterparty_name?: string;
-  amount: number;
-  currency: string;
-  type: "income" | "expense";
-  reference_number?: string;
-  note?: string;
-};
-
-// ─── Parsing helpers ──────────────────────────────────────────────────────────
-
-const MONTH_NAMES: Record<string, string> = {
-  jan: "01",
-  feb: "02",
-  mar: "03",
-  apr: "04",
-  may: "05",
-  jun: "06",
-  jul: "07",
-  aug: "08",
-  sep: "09",
-  oct: "10",
-  nov: "11",
-  dec: "12",
-};
-
-function parseDate(raw: string): string | null {
-  if (!raw) return null;
-  const s = raw.trim();
-
-  // ISO: YYYY-MM-DD
-  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-
-  // Compact ISO: YYYYMMDD
-  if (/^\d{8}$/.test(s)) {
-    return `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`;
-  }
-
-  // DD/MM/YYYY or MM/DD/YYYY or DD-MM-YYYY or DD.MM.YYYY
-  const numericParts = s.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})$/);
-  if (numericParts) {
-    const a = parseInt(numericParts[1]);
-    const b = parseInt(numericParts[2]);
-    const year =
-      numericParts[3].length === 2 ? `20${numericParts[3]}` : numericParts[3];
-    if (a > 12 && b <= 12)
-      return `${year}-${numericParts[2].padStart(2, "0")}-${numericParts[1].padStart(2, "0")}`;
-    if (b > 12 && a <= 12)
-      return `${year}-${numericParts[1].padStart(2, "0")}-${numericParts[2].padStart(2, "0")}`;
-    // Ambiguous — default to DD/MM (international convention)
-    return `${year}-${numericParts[2].padStart(2, "0")}-${numericParts[1].padStart(2, "0")}`;
-  }
-
-  // "1 Oct 2025" or "1-Oct-2025"
-  const dayMonthYear = s.match(
-    /^(\d{1,2})[\s\-\/]([A-Za-z]{3,})[\s\-\.,]*(\d{4})$/,
-  );
-  if (dayMonthYear) {
-    const month = MONTH_NAMES[dayMonthYear[2].toLowerCase().slice(0, 3)];
-    if (month)
-      return `${dayMonthYear[3]}-${month}-${dayMonthYear[1].padStart(2, "0")}`;
-  }
-
-  // "Oct 1, 2025" or "October 1 2025"
-  const monthDayYear = s.match(/^([A-Za-z]{3,})[\s\-](\d{1,2})[,\s]+(\d{4})$/);
-  if (monthDayYear) {
-    const month = MONTH_NAMES[monthDayYear[1].toLowerCase().slice(0, 3)];
-    if (month)
-      return `${monthDayYear[3]}-${month}-${monthDayYear[2].padStart(2, "0")}`;
-  }
-
-  // Last resort: Date constructor
-  const d = new Date(s);
-  if (!isNaN(d.getTime()) && d.getFullYear() > 1970) {
-    return d.toISOString().slice(0, 10);
-  }
-
-  return null;
-}
-
-function parseAmount(raw: string): number | null {
-  if (!raw) return null;
-
-  // Normalize special minus characters (−, –, —) to ASCII hyphen
-  let s = raw.replace(/[−–—]/g, "-").trim();
-
-  // Strip everything except digits, . , - +
-  s = s.replace(/[^\d.,\-+]/g, "");
-
-  if (!s || s === "-" || s === "+") return null;
-
-  const lastComma = s.lastIndexOf(",");
-  const lastPeriod = s.lastIndexOf(".");
-
-  let cleaned: string;
-  if (lastComma > lastPeriod) {
-    // EU format: 1.234,56 — comma is decimal separator
-    cleaned = s.replace(/\./g, "").replace(",", ".");
-  } else {
-    // US/standard format: 1,234.56 — period is decimal separator
-    cleaned = s.replace(/,/g, "");
-  }
-
-  const result = parseFloat(cleaned);
-  return isNaN(result) ? null : result;
-}
-
+// Parsing lives in @travada-books/core (csv-import.ts) so this preview and the
+// import-csv worker task read every row the same way.
 function buildRows(
   rawRows: Record<string, string>[],
   mapping: CsvMapping,
   defaultCurrency: string,
-): ParsedRow[] {
-  const rows: ParsedRow[] = [];
-
-  for (const raw of rawRows) {
-    const date = parseDate(mapping.date ? (raw[mapping.date] ?? "") : "");
-    if (!date) continue;
-
-    let amount = 0;
-    let type: "income" | "expense" = "expense";
-
-    if (mapping.debit_column && mapping.credit_column) {
-      const debit = parseAmount(raw[mapping.debit_column] ?? "") ?? 0;
-      const credit = parseAmount(raw[mapping.credit_column] ?? "") ?? 0;
-      if (debit > 0) {
-        amount = debit;
-        type = "expense";
-      } else if (credit > 0) {
-        amount = credit;
-        type = "income";
-      } else continue;
-    } else if (mapping.amount) {
-      const rawAmt = parseAmount(raw[mapping.amount] ?? "");
-      if (rawAmt === null || rawAmt === 0) continue;
-      amount = Math.abs(rawAmt);
-      if (mapping.type) {
-        const tv = (raw[mapping.type] ?? "").toLowerCase();
-        type =
-          (
-            tv.includes("credit") ||
-            tv.includes("income") ||
-            tv.includes("receipt")
-          ) ?
-            "income"
-          : "expense";
-      } else {
-        type =
-          mapping.amount_sign ?
-            rawAmt > 0 ?
-              "income"
-            : "expense"
-          : rawAmt > 0 ? "expense"
-          : "income";
-      }
-    } else continue;
-
-    rows.push({
-      id: crypto.randomUUID(),
-      date,
-      name:
-        (mapping.description ? raw[mapping.description] : undefined)?.trim() ||
-        "Imported transaction",
-      counterparty_name:
-        mapping.counterparty ?
-          raw[mapping.counterparty]?.trim() || undefined
-        : undefined,
-      amount,
-      currency: (() => {
-        if (!mapping.currency) return defaultCurrency || "KES";
-        const isColumn = Object.keys(raw).includes(mapping.currency);
-        return (isColumn ? raw[mapping.currency]?.trim().toUpperCase() : mapping.currency.toUpperCase()) || defaultCurrency || "KES";
-      })(),
-      type,
-      reference_number:
-        mapping.reference ?
-          raw[mapping.reference]?.trim() || undefined
-        : undefined,
-      note: mapping.notes ? raw[mapping.notes]?.trim() || undefined : undefined,
-    });
-  }
-
-  return rows;
+  formats: CsvFormats,
+): CsvImportRow[] {
+  return rawRows
+    .map((raw) => mapCsvRow(raw, mapping, defaultCurrency, formats))
+    .filter((r): r is CsvImportRow => r !== null);
 }
 
 // ─── Mapping row ──────────────────────────────────────────────────────────────
@@ -234,6 +69,7 @@ function MappingRow({
   firstRow,
   fieldType,
   inverted,
+  dateOrder,
 }: {
   systemLabel: string;
   csvValue: string | undefined;
@@ -243,6 +79,7 @@ function MappingRow({
   firstRow?: Record<string, string>;
   fieldType?: FieldType;
   inverted?: boolean;
+  dateOrder?: DateOrder;
 }) {
   const rawPreview =
     csvValue && firstRow ? (firstRow[csvValue]?.trim() ?? "") : null;
@@ -250,13 +87,13 @@ function MappingRow({
   let preview: { ok: boolean; display: string } | null = null;
   if (rawPreview !== null && rawPreview !== "" && fieldType) {
     if (fieldType === "date") {
-      const parsed = parseDate(rawPreview);
+      const parsed = parseCsvDate(rawPreview, dateOrder);
       preview =
         parsed ?
           { ok: true, display: parsed }
         : { ok: false, display: `Can't parse "${rawPreview}"` };
     } else if (fieldType === "amount") {
-      const parsed = parseAmount(rawPreview);
+      const parsed = parseCsvAmount(rawPreview);
       if (parsed === null) {
         preview = { ok: false, display: `Can't parse "${rawPreview}"` };
       } else {
@@ -351,6 +188,24 @@ export function ImportCsvDialog({ open, onOpenChange, initialFile }: ImportCsvDi
   const hasFile = file !== null && headers.length > 0;
   const firstRow = rawRows[0];
 
+  // Date order and decimal separator, worked out from the whole file. The
+  // user's choice of date order wins; it's sent to the worker in the mapping.
+  const detected = useMemo(() => detectCsvFormats(rawRows, mapping), [rawRows, mapping]);
+  const formats: CsvFormats = {
+    dateOrder: mapping.date_order ?? detected.dateOrder ?? "dmy",
+    decimal: detected.decimal ?? undefined,
+  };
+  const hasAmbiguousDates = useMemo(
+    () =>
+      !!mapping.date &&
+      rawRows.some((r) => {
+        const m = (r[mapping.date!] ?? "").trim().split(/\s+/)[0].match(/^(\d{1,2})[/\-.](\d{1,2})[/\-.]\d{2,4}$/);
+        return !!m && m[1] !== m[2] && Number(m[1]) <= 12 && Number(m[2]) <= 12;
+      }),
+    [rawRows, mapping.date],
+  );
+  const firstImported = firstRow ? mapCsvRow(firstRow, mapping, defaultCurrency, formats) : null;
+
   function reset() {
     setFile(null);
     setFileName("");
@@ -421,7 +276,7 @@ export function ImportCsvDialog({ open, onOpenChange, initialFile }: ImportCsvDi
 
   async function handleConfirm() {
     if (!orgId || !file) return;
-    const previewRows = buildRows(rawRows, mapping, defaultCurrency);
+    const previewRows = buildRows(rawRows, mapping, defaultCurrency, formats);
     if (previewRows.length === 0) {
       toast.error("No valid rows found. Check your column mapping.");
       return;
@@ -436,7 +291,7 @@ export function ImportCsvDialog({ open, onOpenChange, initialFile }: ImportCsvDi
       }>("trigger-csv-import", {
         body: {
           filePath,
-          mapping,
+          mapping: { ...mapping, date_order: formats.dateOrder },
           defaultCurrency,
           rowCount: previewRows.length,
         },
@@ -711,6 +566,7 @@ export function ImportCsvDialog({ open, onOpenChange, initialFile }: ImportCsvDi
                 onChange={(v) => setField("date", v)}
                 firstRow={firstRow}
                 fieldType='date'
+                dateOrder={formats.dateOrder}
               />
               <MappingRow
                 systemLabel='Description'
@@ -741,8 +597,68 @@ export function ImportCsvDialog({ open, onOpenChange, initialFile }: ImportCsvDi
               />
             </div>
 
+            {hasAmbiguousDates && (
+              <div className='flex flex-col gap-1'>
+                <div className='grid grid-cols-[1fr_auto_1fr] items-center gap-3'>
+                  <Select
+                    value={formats.dateOrder}
+                    onValueChange={(v) => setField("date_order", v as DateOrder)}
+                    disabled={suggesting}
+                  >
+                    <SelectTrigger className='h-9 text-xs w-full'>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value='dmy' className='text-xs'>
+                        Day first (31/12/2026)
+                      </SelectItem>
+                      <SelectItem value='mdy' className='text-xs'>
+                        Month first (12/31/2026)
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <span className='text-muted-foreground text-xs select-none'>→</span>
+                  <div className='h-9 flex items-center rounded-md border border-dashed px-3 text-xs text-muted-foreground bg-muted/30'>
+                    Date order
+                  </div>
+                </div>
+                <p
+                  className={cn(
+                    "pl-1 text-[10px]",
+                    mapping.date_order || detected.dateOrder ? "text-muted-foreground" : "text-destructive",
+                  )}
+                >
+                  {mapping.date_order ?
+                    "Set by you."
+                  : detected.dateOrder ?
+                    "Worked out from the dates in your file."
+                  : "Your file doesn't show which comes first. Check this before importing."}
+                </p>
+              </div>
+            )}
+
+            <div
+              className={cn(
+                "flex items-center gap-1 text-[11px]",
+                firstImported || suggesting ? "text-muted-foreground" : "text-destructive",
+              )}
+            >
+              {!firstImported && !suggesting && <Alert02Icon size={11} className='shrink-0' />}
+              <span className='truncate'>
+                {suggesting ?
+                  `${fileName} · ${rawRows.length} rows`
+                : firstImported ?
+                  `First row imports as ${firstImported.date} · ${firstImported.name} · ${
+                    firstImported.type === "income" ? "+" : "−"
+                  }${firstImported.amount.toLocaleString(undefined, {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  })} ${firstImported.currency}`
+                : "The first row can't be read. Check the column mapping."}
+              </span>
+            </div>
             <p className='text-[11px] text-muted-foreground'>
-              {fileName} · {rawRows.length} rows · first row preview shown above
+              {fileName} · {rawRows.length} rows
             </p>
 
             <div className='flex flex-col gap-2'>
