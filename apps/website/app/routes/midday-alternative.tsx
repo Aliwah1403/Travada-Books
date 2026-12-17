@@ -118,7 +118,7 @@ const COMPARISON: ComparisonGroup[] = [
       {
         feature: "Receipts from email",
         midday: { status: "yes", note: "Gmail, Outlook or a forwarding address." },
-        travada: { status: "partly", note: "Outlook or a forwarding address. Gmail by forwarding only." },
+        travada: { status: "partly", note: "A forwarding address, or upload. No direct Gmail or Outlook connection." },
       },
       { feature: "Vault for documents", midday: YES, travada: YES },
     ],
@@ -163,7 +163,7 @@ const MISSING: { title: string; body: string }[] = [
   { title: "AI assistant", body: "There's no assistant to ask questions, and no weekly insights." },
   { title: "Chat apps", body: "No Slack, Telegram or iMessage. WhatsApp is listed as coming soon." },
   { title: "Stripe", body: "Online payments run through Paystack, by M-Pesa or card. Stripe is listed as coming soon." },
-  { title: "Direct Gmail connection", body: "Outlook connects directly. From Gmail, you forward receipts to your Travada inbox address." },
+  { title: "Mailbox connections", body: "Gmail and Outlook don't connect directly. You forward receipts to your Travada inbox address, or upload them." },
   { title: "API, CLI and MCP", body: "There's no public way to reach your data from your own code or AI tools yet." },
   { title: "Desktop app", body: "Travada Books runs in the browser." },
 ]
