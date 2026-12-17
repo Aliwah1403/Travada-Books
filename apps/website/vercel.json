@@ -1,3 +1,22 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/__spa-fallback.html" }]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "build/client",
+  "redirects": [
+    {
+      "source": "/guides/connect-gmail-or-outlook",
+      "destination": "/guides/forward-receipts-to-your-inbox",
+      "permanent": true
+    },
+    {
+      "source": "/updates/gmail-and-outlook-inbox-sync",
+      "destination": "/updates",
+      "permanent": true
+    },
+    {
+      "source": "/guides/recurring-invoices-for-small-businesses-kenya",
+      "destination": "/guides/recurring-invoices-for-small-businesses",
+      "permanent": true
+    }
+  ]
 }

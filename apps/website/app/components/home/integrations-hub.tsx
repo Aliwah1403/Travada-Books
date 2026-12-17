@@ -9,6 +9,7 @@ import {
   MpesaIcon,
   Sent02Icon,
   Tag01Icon,
+  Upload01Icon,
   type Icon,
 } from "@travada-books/ui/icons"
 import { cn } from "@travada-books/ui/lib/utils"
@@ -54,7 +55,7 @@ type Tool = {
 // Statement import is live and isn't an "integration" in the data file.
 const TOOLS: Tool[] = [
   { label: "Forwarding", name: "Email forwarding from any inbox", icon: Mail01Icon, status: "available", glyph: true },
-  { label: "Outlook", name: "Outlook", icon: iconOf("outlook"), status: statusOf("outlook") },
+  { label: "Upload", name: "Receipt and invoice upload", icon: Upload01Icon, status: "available", glyph: true },
   { label: "Bank", name: "Bank statements, PDF or CSV", icon: BankIcon, status: "available", glyph: true },
   { label: "Mobile money", name: "Mobile money statements such as M-Pesa, PDF or CSV", icon: MpesaIcon, status: "available", iconSize: 30 },
   { label: "Stripe", name: "Stripe", icon: iconOf("stripe"), status: statusOf("stripe") },
@@ -373,7 +374,7 @@ export function IntegrationsHub() {
         align="center"
         eyebrow={<Eyebrow>Integrations</Eyebrow>}
         title="Works with the tools you already use."
-        lede="Connect Outlook, forward receipts from any inbox, and upload your bank and mobile money statements, such as M-Pesa. Travada Books pulls in the receipts, matches them and categorises the transactions, so the records stay in one place."
+        lede="Forward receipts from any inbox, upload them directly, and bring in your bank and mobile money statements. Travada Books pulls in the receipts, matches them and categorises the transactions, so the records stay in one place."
       />
 
       <Diagram />

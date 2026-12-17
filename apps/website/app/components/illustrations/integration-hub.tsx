@@ -19,7 +19,7 @@ import { Callout, Iso, IsoSlab, UiLines } from "~/components/illustrations/kit"
 // ≥ 505px (see frame.tsx), so text renders at ≥ 14.7px.
 
 const LABEL =
-  "An isometric hub: the Travada Books plate in the centre, with spokes to forwarded email, Outlook, bank statement and M-Pesa statement tiles, and two empty slots for integrations that are coming soon"
+  "An isometric hub: the Travada Books plate in the centre, with spokes to forwarded email, uploaded receipt, bank statement and mobile money statement tiles, and two empty slots for integrations that are coming soon"
 
 const TX = 240
 const TY = 212
@@ -37,14 +37,14 @@ const TR = 8
 const REACH = 160 // flat distance from the hub centre along an axis
 const SOON_REACH = 118 // along the (1, 1) diagonal, i.e. straight down/up the screen
 
-type TileId = "forward" | "outlook" | "bank" | "mpesa"
+type TileId = "forward" | "upload" | "bank" | "mpesa"
 type SoonId = "cards" | "chat"
 
 const TILES: { id: TileId; label: string; at: [number, number]; above: boolean }[] = [
   { id: "forward", label: "Forwarded email", at: [-REACH, 0], above: true }, // top left
   { id: "bank", label: "Bank statement", at: [0, -REACH], above: true }, // top right
-  { id: "outlook", label: "Outlook", at: [0, REACH], above: false }, // bottom left
-  { id: "mpesa", label: "M-Pesa statement", at: [REACH, 0], above: false }, // bottom right
+  { id: "upload", label: "Uploaded receipt", at: [0, REACH], above: false }, // bottom left
+  { id: "mpesa", label: "Mobile money statement", at: [REACH, 0], above: false }, // bottom right
 ]
 
 const SOON: { id: SoonId; at: [number, number]; above: boolean }[] = [
@@ -64,17 +64,23 @@ function restingOrigin([cx, cy]: [number, number], w: number, t: number): [numbe
 /* --------------------------------- Glyphs --------------------------------- */
 // Drawn flat on a tile's top face, in a 56 × 56 box.
 
-function Envelope({ badge = false }: { badge?: boolean }) {
+function Envelope() {
   return (
     <g>
       <rect x={14} y={16} width={30} height={24} rx={2} className="fill-canvas stroke-line-strong" {...STROKE} />
       <polyline points="14,17 29,29 44,17" fill="none" className="stroke-line-strong" {...STROKE} />
-      {badge ? (
-        <g>
-          <rect x={8} y={24} width={14} height={14} rx={2} className="fill-panel stroke-line-strong" {...STROKE} />
-          <circle cx={15} cy={31} r={3.5} fill="none" className="stroke-line-strong" {...STROKE} />
-        </g>
-      ) : null}
+    </g>
+  )
+}
+
+// A page with an arrow going up out of it.
+function Upload() {
+  return (
+    <g>
+      <path d="M17,10 H33 L40,17 V46 H17 Z" className="fill-canvas stroke-line-strong" {...STROKE} />
+      <polyline points="33,10 33,17 40,17" fill="none" className="stroke-line-strong" {...STROKE} />
+      <line x1={28.5} y1={39} x2={28.5} y2={25} className="stroke-line-strong" {...STROKE} />
+      <polyline points="23,30 28.5,24.5 34,30" fill="none" className="stroke-line-strong" {...STROKE} />
     </g>
   )
 }
@@ -124,7 +130,7 @@ function Chat() {
 
 const GLYPH: Record<TileId | SoonId, ReactNode> = {
   forward: <Envelope />,
-  outlook: <Envelope badge />,
+  upload: <Upload />,
   bank: <Bank />,
   mpesa: <Phone />,
   cards: <Card />,
@@ -277,9 +283,9 @@ export function IntegrationHub({
       callouts={<Callouts />}
       legend={[
         { label: "Forwarded email" },
-        { label: "Outlook" },
+        { label: "Uploaded receipt" },
         { label: "Bank statement" },
-        { label: "M-Pesa statement" },
+        { label: "Mobile money statement" },
         { label: "Travada Books", brand: true },
         { label: "Soon" },
       ]}

@@ -25,9 +25,9 @@ export function meta() {
   return [
     ...pageMeta({
       title:
-        "About Travada Books — Built in Nairobi, for Businesses Everywhere",
+        "About Travada Books — Invoicing Software Built in Nairobi",
       description:
-        "Travada Books is invoicing and bookkeeping software built by Travada in Nairobi. We were our own first customer, and we build it for small businesses and freelancers everywhere.",
+        "Travada Books is invoicing and bookkeeping software from Travada, built in Nairobi for small businesses and freelancers everywhere.",
       path: "/about",
       image: ogImage("about"),
     }),

@@ -28,7 +28,7 @@ import { ogImage } from "~/lib/og"
 // eslint-disable-next-line react-refresh/only-export-components -- route module convention: meta + default component
 export function meta() {
   return pageMeta({
-    title: "Integrations — Travada Books",
+    title: "Integrations and Connected Apps — Travada Books",
     description: "Connect Travada Books to the tools your business already uses: email, bank and mobile money statements, payments, messaging and more.",
     path: "/integrations",
     image: ogImage("integrations"),
@@ -38,7 +38,7 @@ export function meta() {
 const REQUEST_ID = "request"
 
 const CATEGORY_BLURB: Record<IntegrationCategory, string> = {
-  Email: "Receipts and supplier invoices, pulled in from the inbox you already use.",
+  Email: "Receipts and supplier invoices, forwarded from the inbox you already use.",
   Imports: "The statements you already get, uploaded and sorted for you.",
   Payments: "Ways to get paid, on the roadmap and marked until they're ready.",
   Messaging: "Reach customers on the channel they already use.",

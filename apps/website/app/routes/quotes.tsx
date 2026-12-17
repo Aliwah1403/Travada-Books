@@ -25,7 +25,7 @@ import { ogImage } from "~/lib/og"
 export function meta() {
   return [
     ...pageMeta({
-      title: "Quotes — Travada Books",
+      title: "Online Quotes Customers Can Accept — Travada Books",
       description:
         "Send a quote as a link. Your customer accepts or declines it without an account, and an accepted quote becomes a draft invoice on its own.",
       path: "/quotes",

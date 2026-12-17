@@ -445,7 +445,7 @@ function Inbox() {
         items={[
           {
             title: "Get receipts in",
-            body: "Forward them from any inbox, Gmail included, to your own Travada inbox address. Or connect Outlook and PDF receipts are collected on their own.",
+            body: "Forward them from any inbox to your own Travada inbox address, or upload them straight into the Inbox.",
           },
           {
             title: "We read them",

@@ -37,7 +37,7 @@ import { ogImage } from "~/lib/og"
 // eslint-disable-next-line react-refresh/only-export-components -- route module convention: meta + default component
 export function meta() {
   return pageMeta({
-    title: "Who it's for — Travada Books",
+    title: "For Freelancers, Agencies & Small Businesses — Travada Books",
     description:
       "Freelancers, retainer consultants, small business owners, agencies — if invoicing or bookkeeping is eating your week, Travada Books is for you.",
     path: "/who-its-for",
@@ -109,7 +109,7 @@ const PERSONA_EXTRAS: Record<string, { spot: Spot; features: PersonaFeature[] }>
       },
       {
         title: "Inbox",
-        body: "Receipts pulled in from Outlook or forwarded email and matched to their transactions.",
+        body: "Receipts forwarded by email or uploaded, and matched to their transactions.",
         icon: InboxIcon,
         href: "/inbox",
       },

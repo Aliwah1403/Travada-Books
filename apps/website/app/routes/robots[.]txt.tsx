@@ -2,24 +2,18 @@ import { SITE_URL } from "~/data/site"
 
 // Resource route — see sitemap[.]xml.tsx for why there's no default export.
 export function loader() {
-  const body = `User-agent: GPTBot
-Allow: /
-
+  const body = `# AI search and assistant crawlers are welcome on every page.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
 User-agent: ClaudeBot
-Allow: /
-
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: anthropic-ai
-Allow: /
-
+User-agent: PerplexityBot
+User-agent: Perplexity-User
 User-agent: Google-Extended
-Allow: /
-
+User-agent: Applebot-Extended
 User-agent: bingbot
 Allow: /
 

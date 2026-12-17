@@ -147,8 +147,9 @@ export function GmailIntegrationPage() {
         <div>
           <h2 className="text-lg font-semibold">Gmail</h2>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Automatically pull receipts and invoices into your inbox from a connected Gmail
-            mailbox.
+            {GMAIL_CONNECT_ENABLED ?
+              `Automatically pull receipts and invoices into your inbox from a connected Gmail mailbox.`
+            : `Gmail sync is no longer available. Forward receipts to your Travada inbox address instead.`}
           </p>
         </div>
       </div>
@@ -188,9 +189,11 @@ export function GmailIntegrationPage() {
                     <div className="flex shrink-0 items-center gap-2">
                       {account.status === "connected" ?
                         <>
-                          <Button variant="outline" size="sm" onClick={() => handleSync(account)}>
-                            Sync now
-                          </Button>
+                          {GMAIL_CONNECT_ENABLED && (
+                            <Button variant="outline" size="sm" onClick={() => handleSync(account)}>
+                              Sync now
+                            </Button>
+                          )}
                           <Button
                             variant="destructive"
                             size="sm"
@@ -226,10 +229,10 @@ export function GmailIntegrationPage() {
                     Last synced {formatDistanceToNow(new Date(account.last_accessed))} ago
                   </p>
 
-                  {account.status === "disconnected" && !GMAIL_CONNECT_ENABLED && (
+                  {!GMAIL_CONNECT_ENABLED && (
                     <p className="text-[11px] text-muted-foreground">
-                      Gmail sync is paused. Remove this account, or forward receipts to your Travada
-                      inbox address instead.
+                      Gmail sync has stopped. Documents already collected stay in your Inbox.
+                      Forward new receipts to your Travada inbox address instead.
                     </p>
                   )}
 

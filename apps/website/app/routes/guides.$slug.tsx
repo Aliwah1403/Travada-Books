@@ -27,7 +27,7 @@ export function meta({ params }: Route.MetaArgs) {
   const entry = findEntry(modules, "guides", params.slug)
   if (!entry) {
     return pageMeta({
-      title: "Not found — Travada Books",
+      title: "Sorry, this page doesn't exist — Travada Books",
       description: "The page you're looking for doesn't exist or may have moved.",
       path: `/guides/${params.slug}`,
       noindex: true,
@@ -37,8 +37,8 @@ export function meta({ params }: Route.MetaArgs) {
   const image = frontmatter.image ?? ogImage(`guides/${entry.slug}`)
   return [
     ...pageMeta({
-      title: `${frontmatter.title} — Travada Books`,
-      description: frontmatter.summary,
+      title: frontmatter.seoTitle ?? `${frontmatter.title} — Travada Books`,
+      description: frontmatter.seoDescription ?? frontmatter.summary,
       path: `/guides/${entry.slug}`,
       image,
       type: "article",
@@ -61,7 +61,7 @@ export default function GuideDetail({ params }: Route.ComponentProps) {
   const date = frontmatter.updatedAt ?? frontmatter.publishedAt
   const readTime = minutes[entry.slug]
   // Same help centre category first, so a how-to suggests other how-tos and
-  // a Kenya guide suggests other long reads. Invoicing-side articles never
+  // a business guide suggests other long reads. Invoicing-side articles never
   // suggest M-Pesa content (WEBSITE-PLAN.md §5).
   const mpesaFree = frontmatter.category ? MPESA_FREE_CATEGORIES.includes(frontmatter.category) : false
   const others = buildCollection(modules, "guides")
@@ -82,7 +82,7 @@ export default function GuideDetail({ params }: Route.ComponentProps) {
         tag={frontmatter.tag}
         tocKey={entry.slug}
         byline={[
-          "By Travada Systems",
+          "By the Travada Books team",
           <>
             {frontmatter.updatedAt ? "Updated" : "Published"} <time dateTime={date}>{formatDate(date)}</time>
           </>,

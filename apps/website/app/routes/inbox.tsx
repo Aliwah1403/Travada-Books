@@ -20,9 +20,9 @@ import { faqPageJsonLd, pageMeta } from "~/lib/seo"
 export function meta() {
   return [
     ...pageMeta({
-      title: "Inbox — Travada Books",
+      title: "Receipt Capture and Matching — Travada Books",
       description:
-        "Connect Outlook, or forward receipts from any inbox, and they get pulled in on their own, matched to the transaction they belong to, and kept in your Vault where you can search them later.",
+        "Forward receipts from any inbox or upload them. Each one is read, matched to its transaction and kept in your Vault to search later.",
       path: "/inbox",
       image: "/og/inbox.png",
     }),
@@ -33,22 +33,22 @@ export function meta() {
 const CONTENT: FeaturePageContent = {
   eyebrow: { label: "Inbox", icon: InboxIcon },
   title: "Your receipts find you.",
-  lede: "A receipt lands in your inbox in March, and by tax time it's nowhere to be found. Connect Outlook or forward it to your Travada address and Travada Books pulls it in on its own — no more digging.",
+  lede: "A receipt lands in your inbox in March, and by tax time it's nowhere to be found. Forward it to your Travada address and Travada Books pulls it in on its own — no more digging.",
   heroLayout: "floating",
   visual: <ReceiptMatchFragments />,
   rows: [
     {
-      label: "Connect",
+      label: "Forward",
       icon: Mail01Icon,
-      title: "Connect Outlook, or forward from any inbox",
-      body: "Connect your Outlook mailbox with read-only access — Travada Books can't send mail as you, and the only thing it pulls in is PDF attachments. Using Gmail or another provider? Forward receipts to your Travada inbox address instead.",
+      title: "Forward from any inbox, or upload",
+      body: "Every organisation gets its own Travada inbox address. Forward receipts there from Gmail, Outlook or any other provider, or set up automatic forwarding, and the PDF attachments come in. You can also drop files straight into the Inbox.",
       visual: <ConnectInboxesMockup />,
     },
     {
       label: "Capture",
       icon: Upload01Icon,
       title: "Receipts, pulled in on their own",
-      body: "PDF receipts and supplier invoices that land in your connected Outlook inbox, or arrive at your Travada inbox address, get picked up automatically — you don't have to upload anything yourself.",
+      body: "PDF receipts and supplier invoices that arrive at your Travada inbox address get picked up automatically — no typing anything in yourself.",
       visual: <InboxListMockup />,
     },
     {
@@ -61,13 +61,13 @@ const CONTENT: FeaturePageContent = {
   ],
   details: [
     {
-      title: "No inbox to connect? Forward it.",
-      body: "Every organisation gets its own Travada inbox address. Forward a receipt there and it's picked up the same way.",
+      title: "Paper receipt? Upload it.",
+      body: "Drop a PDF or photo into the Inbox and it's read and matched the same way as a forwarded one.",
       icon: InboxIcon,
     },
     {
-      title: "Read-only access",
-      body: "Only PDF attachments on emails you didn't send are pulled in. Nothing else is stored.",
+      title: "Attachments only",
+      body: "Only the PDF attachments on forwarded emails are kept. The email itself isn't stored.",
       icon: LockPasswordIcon,
     },
     {

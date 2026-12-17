@@ -21,9 +21,9 @@ import { faqPageJsonLd, pageMeta } from "~/lib/seo"
 export function meta() {
   return [
     ...pageMeta({
-      title: "Statement import — Travada Books",
+      title: "Import Bank and Mobile Money Statements — Travada Books",
       description:
-        "Upload a bank or mobile money statement, such as M-Pesa — CSV or PDF, from any provider — and Travada Books reads the columns, splits debit and credit, and sorts every transaction.",
+        "Upload a bank or mobile money statement, such as M-Pesa, as CSV or PDF from any provider. Travada Books reads the columns and sorts every transaction.",
       path: "/statement-import",
       image: "/og/statement-import.png",
     }),
@@ -73,7 +73,7 @@ const CONTENT: FeaturePageContent = {
     },
     {
       title: "Get it back out",
-      body: "Export whatever you've selected to CSV or Excel, for your accountant or for KRA.",
+      body: "Export whatever you've selected to CSV or Excel, for your accountant or your tax filing.",
       icon: Download01Icon,
     },
     {

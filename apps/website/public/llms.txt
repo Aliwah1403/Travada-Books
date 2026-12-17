@@ -2,7 +2,7 @@
 
 > Travada Books is invoicing and bookkeeping software for freelancers, consultants, agencies, and small businesses worldwide. It is built in Nairobi, Kenya, and handles mobile money, multi-currency billing and bank statements in any layout.
 
-Travada Books helps business owners schedule and automate recurring invoices, send overdue reminders, turn accepted quotes into draft invoices, record full and partial payments, import bank and mobile money statements (such as M-Pesa) from CSV or PDF, categorise transactions, match receipts from Outlook or forwarded email, and keep documents in a searchable vault.
+Travada Books helps business owners schedule and automate recurring invoices, send overdue reminders, turn accepted quotes into draft invoices, record full and partial payments, import bank and mobile money statements (such as M-Pesa) from CSV or PDF, categorise transactions, match forwarded or uploaded receipts to transactions, and keep documents in a searchable vault.
 
 ## Core pages
 
@@ -11,7 +11,7 @@ Travada Books helps business owners schedule and automate recurring invoices, se
 - [Quotes](https://travadabooks.com/quotes): Quotes customers accept from a link, which become draft invoices
 - [Payments](https://travadabooks.com/payments): Recording full and partial payments, with balances and statuses kept up to date
 - [Statement import](https://travadabooks.com/statement-import): Bank and mobile money statement import (CSV or PDF), categorisation, bulk actions, and export
-- [Inbox](https://travadabooks.com/inbox): Outlook receipt ingestion, email forwarding from any inbox, transaction matching, and document storage
+- [Inbox](https://travadabooks.com/inbox): Receipts by email forwarding from any inbox or by upload, transaction matching, and document storage
 - [Integrations](https://travadabooks.com/integrations): Email, statement imports, payments and messaging, with what works today and what is coming
 - [Free invoice generator](https://travadabooks.com/invoice-generator): Create and download a PDF invoice in the browser, with no signup
 - [Who it is for](https://travadabooks.com/who-its-for): Use cases for freelancers, consultants, agencies, and small businesses
@@ -22,13 +22,14 @@ Travada Books helps business owners schedule and automate recurring invoices, se
 
 ## Key facts
 
-- Market: worldwide (built in Kenya; strong fit for East Africa and mobile-money businesses)
+- Market: worldwide, for any business that invoices and keeps books (built in Kenya, with first-class support for mobile money statements)
 - Base currency: each organisation sets its own
 - Invoice currencies: any
 - Statement sources: any bank, plus mobile money providers such as M-Pesa
 - Import formats: CSV and PDF
-- Connected email providers: Outlook (Gmail and other inboxes can forward receipts to a Travada inbox address)
-- Coming soon: M-Pesa and Stripe payments from invoices, and WhatsApp delivery
+- Receipt capture: forward from any email provider to a Travada inbox address, or upload PDFs and photos
+- Online payments: customers can pay an invoice by M-Pesa, or by card once enabled, through Paystack (payouts in KES to a Kenyan bank or M-Pesa number)
+- Coming soon: Stripe payments from invoices, and WhatsApp delivery
 - Intended users: freelancers, consultants, agencies, and small business owners
 - Availability: web application
 - Support: support@travadabooks.com
@@ -37,6 +38,7 @@ Travada Books helps business owners schedule and automate recurring invoices, se
 ## Canonical identity
 
 - Name: Travada Books
-- Company: Travada Systems
+- Company: Travada Systems (https://www.travadasys.com)
+- Not the same product as Travada Systems' own software, which is trip profitability and fleet expense software for transport companies
 - Website: https://travadabooks.com/
 - Location: Nairobi, Kenya

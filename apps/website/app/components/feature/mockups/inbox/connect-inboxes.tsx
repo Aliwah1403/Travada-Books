@@ -1,12 +1,12 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react"
 
-import { LockPasswordIcon, Mail01Icon, OutlookIcon, Pdf01Icon, type Icon } from "@travada-books/ui/icons"
+import { InboxIcon, Mail01Icon, Pdf01Icon, Upload01Icon, type Icon } from "@travada-books/ui/icons"
 import { cn } from "@travada-books/ui/lib/utils"
 
 import { MockFrame, Pill } from "~/components/feature/mockups/primitives"
 import { revealStep } from "~/components/feature/mockups/reveal"
 
-// "Connect Outlook" row: forwarded email → Travada Books ← Outlook, two
+// "Forward or upload" row: forwarded email → Travada Books ← upload, two
 // strokes on each side (one solid, one dotted, offset), on a scatter of
 // dots. Brand-line pulses travel along each stroke toward Travada — the
 // same `hub-pulse` as the home integrations hub (app.css), paused off
@@ -140,7 +140,7 @@ export function ConnectInboxesMockup({ className }: { className?: string }) {
   return (
     <MockFrame
       className={className}
-      label="Illustration of forwarded email on the left and Outlook on the right, each connected by two lines to Travada Books in the middle, with receipts flowing along the lines into Travada Books. Below: read-only access, PDF attachments only."
+      label="Illustration of forwarded email on the left and an uploaded file on the right, each connected by two lines to Travada Books in the middle, with receipts flowing along the lines into Travada Books. Below: your own inbox address, PDF attachments only."
     >
       <div ref={ref} className="relative mx-auto aspect-[560/240] w-full max-w-xl">
         <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} fill="none" className="absolute inset-0 size-full">
@@ -179,7 +179,7 @@ export function ConnectInboxesMockup({ className }: { className?: string }) {
             <Pulse from={L1} to={L2} y={CY + LANE} dur={5.4} delay={1.9} />
           </g>
 
-          {/* Outlook → Travada */}
+          {/* Upload → Travada */}
           <g {...revealStep(4)}>
             <Stroke x1={R2} x2={R1} y={CY - LANE} split={R2 - (R2 - R1) * 0.62} solidFirst gradient="connect-in-right" />
             <Stroke x1={R2} x2={R1} y={CY + LANE} split={R2 - (R2 - R1) * 0.38} solidFirst={false} gradient="connect-in-right" />
@@ -194,13 +194,13 @@ export function ConnectInboxesMockup({ className }: { className?: string }) {
         <Tile x={HUB_X} label="Travada Books" step={3} brand>
           <img src="/logo.svg" alt="" width={40} height={40} className="size-2/5 brightness-0 invert" />
         </Tile>
-        <Tile x={RIGHT_X} label="Outlook" step={5}>
-          <BrandIcon icon={OutlookIcon} />
+        <Tile x={RIGHT_X} label="Uploaded" step={5}>
+          <BrandIcon icon={Upload01Icon} />
         </Tile>
       </div>
 
       <div {...revealStep(6)} className="mt-12 flex flex-wrap justify-center gap-2">
-        <Pill label="Read-only access" icon={LockPasswordIcon} className="border border-line bg-panel text-ink-muted" />
+        <Pill label="Your own inbox address" icon={InboxIcon} className="border border-line bg-panel text-ink-muted" />
         <Pill label="PDF attachments only" icon={Pdf01Icon} className="border border-line bg-panel text-ink-muted" />
       </div>
     </MockFrame>

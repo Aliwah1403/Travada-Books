@@ -26,7 +26,7 @@ import { ogImage } from "~/lib/og"
 export function meta() {
   return [
     ...pageMeta({
-      title: "Payments — Travada Books",
+      title: "Track Invoice Payments and Part-Payments — Travada Books",
       description:
         "Record full and part payments against an invoice. Balances, statuses and statements update themselves, and every payment lands in your books.",
       path: "/payments",

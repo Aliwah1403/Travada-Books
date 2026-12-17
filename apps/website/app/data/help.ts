@@ -37,7 +37,7 @@ export const HELP_CATEGORY_IDS = [
   "inbox",
   "dashboard",
   "settings",
-  "kenya",
+  "business-guides",
 ] as const
 
 export type HelpCategoryId = (typeof HELP_CATEGORY_IDS)[number]
@@ -120,9 +120,9 @@ export const HELP_CATEGORIES: HelpCategory[] = [
     icon: Settings02Icon,
   },
   {
-    id: "kenya",
-    title: "Kenya business guides",
-    description: "Longer reads on eTIMS, record-keeping and running a business in Kenya.",
+    id: "business-guides",
+    title: "Business guides",
+    description: "Longer reads on invoicing and record-keeping, plus local guides for businesses in Kenya.",
     icon: Globe02Icon,
     longform: true,
   },
@@ -163,8 +163,7 @@ export const HELP_ARTICLES: GuideEntry[] = [
   { slug: "add-transactions-and-attach-receipts", category: "transactions", keywords: ["add transaction", "manual", "expense", "receipt", "attachment", "document"] },
   { slug: "export-transactions", category: "transactions", keywords: ["export", "download", "csv", "excel", "accountant", "spreadsheet"] },
   // Inbox & Vault
-  { slug: "connect-gmail-or-outlook", category: "inbox", keywords: ["outlook", "email", "connect", "inbox", "receipts", "microsoft"], popular: true },
-  { slug: "forward-receipts-to-your-inbox", category: "inbox", keywords: ["forward", "forwarding address", "email receipts", "inbox address", "gmail"] },
+  { slug: "forward-receipts-to-your-inbox", category: "inbox", keywords: ["forward", "forwarding address", "email receipts", "inbox address", "gmail", "outlook"], popular: true },
   { slug: "match-receipts-to-transactions", category: "inbox", keywords: ["match", "matching", "suggested match", "receipt", "reconcile"] },
   { slug: "store-files-in-the-vault", category: "inbox", keywords: ["vault", "files", "documents", "folders", "upload", "share", "storage"] },
   // Dashboard
@@ -173,20 +172,20 @@ export const HELP_ARTICLES: GuideEntry[] = [
   { slug: "invite-your-team", category: "settings", keywords: ["team", "invite", "member", "role", "admin", "staff", "remove member"] },
   { slug: "notification-settings", category: "settings", keywords: ["notifications", "email notifications", "alerts", "preferences"] },
   { slug: "export-or-delete-your-data", category: "settings", keywords: ["export", "download all data", "delete organisation", "delete account", "close account", "backup"] },
-  // Kenya business guides
+  // Business guides (long reads; eTIMS and M-Pesa ones are for Kenya)
   {
     slug: "etims-for-small-businesses-kenya",
-    category: "kenya",
+    category: "business-guides",
     keywords: ["etims", "kra", "tax invoice", "tax", "compliance"],
   },
   {
     slug: "how-to-organise-mpesa-statements-for-bookkeeping",
-    category: "kenya",
+    category: "business-guides",
     keywords: ["mpesa", "statement", "bookkeeping", "reconcile", "safaricom"],
   },
   {
-    slug: "recurring-invoices-for-small-businesses-kenya",
-    category: "kenya",
+    slug: "recurring-invoices-for-small-businesses",
+    category: "business-guides",
     keywords: ["recurring", "retainer", "subscription", "invoice"],
   },
 ]

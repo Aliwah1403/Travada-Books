@@ -25,7 +25,7 @@ import { faqPageJsonLd, pageMeta } from "~/lib/seo"
 export function meta() {
   return [
     ...pageMeta({
-      title: "Invoicing — Travada Books",
+      title: "Invoicing Software with Recurring Invoices — Travada Books",
       description:
         "Recurring invoices, scheduled sending, automatic reminders and quotes that become invoices on their own. Bill in any currency, see your totals in your own.",
       path: "/invoicing",

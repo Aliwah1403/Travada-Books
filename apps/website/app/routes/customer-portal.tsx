@@ -25,7 +25,7 @@ import { ogImage } from "~/lib/og"
 export function meta() {
   return [
     ...pageMeta({
-      title: "Customer portal — Travada Books",
+      title: "Customer Portal for Invoices and Quotes — Travada Books",
       description:
         "Give each customer one private link to every invoice, quote and statement you've sent them, with what they owe at the top. No login needed.",
       path: "/customer-portal",

@@ -8,7 +8,7 @@ import {
   FileSpreadsheetIcon,
   InboxIcon,
   Mail01Icon,
-  OutlookIcon,
+  Upload01Icon,
   type Icon,
 } from "@travada-books/ui/icons"
 import { cn } from "@travada-books/ui/lib/utils"
@@ -44,7 +44,7 @@ export function Hero() {
               <Eyebrow variant="pill" icon={InboxIcon} className="gap-2 transition-colors">
                 <span className="font-medium text-ink">New</span>
                 <span aria-hidden="true">·</span>
-                Receipts from Outlook and email
+                Receipts by email, matched for you
                 <ArrowRight01Icon className="size-3.5 text-ink-subtle" aria-hidden="true" />
               </Eyebrow>
             </Link>
@@ -93,7 +93,7 @@ type Source = { name: string; detail: string; icon: Icon }
 // import). Labelled as sources, never as customers.
 const SOURCES: Source[] = [
   { name: "Email forwarding", detail: "Any inbox", icon: Mail01Icon },
-  { name: "Outlook", detail: "Connect", icon: OutlookIcon },
+  { name: "Receipt upload", detail: "PDF or photo", icon: Upload01Icon },
   { name: "Bank statements", detail: "PDF or CSV", icon: BankIcon },
   { name: "Mobile money statements", detail: "PDF or CSV", icon: FileSpreadsheetIcon },
 ]

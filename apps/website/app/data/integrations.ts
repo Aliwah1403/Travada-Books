@@ -1,8 +1,8 @@
 import type { Icon } from "@travada-books/ui/icons"
 import {
   BankIcon,
+  Mail01Icon,
   MpesaIcon,
-  OutlookIcon,
   StripeIcon,
   WhatsappIcon,
 } from "@travada-books/ui/icons"
@@ -27,12 +27,13 @@ export const INTEGRATION_CATEGORIES: IntegrationCategory[] = ["Email", "Imports"
 
 export const INTEGRATIONS: Integration[] = [
   {
-    id: "outlook",
-    name: "Outlook",
+    id: "email-forwarding",
+    name: "Email forwarding",
     category: "Email",
-    description: "Bring receipts and invoices in from Microsoft Outlook with a read-only connection.",
+    description: "Forward receipts and supplier invoices from any email provider to your own Travada inbox address.",
     status: "available",
-    Icon: OutlookIcon,
+    Icon: Mail01Icon,
+    glyph: true,
   },
   // Statement imports are uploads, not connections, but they're live and
   // they belong in the catalogue. The home hub (home/integrations-hub.tsx)
@@ -56,10 +57,10 @@ export const INTEGRATIONS: Integration[] = [
   },
   {
     id: "mpesa",
-    name: "M-Pesa",
+    name: "M-Pesa payments",
     category: "Payments",
-    description: "Sync incoming payments and accept M-Pesa payments from invoices.",
-    status: "coming-soon",
+    description: "Customers in Kenya pay an invoice by M-Pesa from the invoice link, and it's marked paid for you.",
+    status: "available",
     Icon: MpesaIcon,
   },
   {

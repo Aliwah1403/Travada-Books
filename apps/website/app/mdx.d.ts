@@ -4,6 +4,8 @@ declare module "*.mdx" {
   export const frontmatter: {
     title: string
     summary: string
+    seoTitle?: string
+    seoDescription?: string
     publishedAt: string
     updatedAt?: string
     image?: string

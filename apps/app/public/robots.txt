@@ -1,0 +1,8 @@
+# app.travadabooks.com is the product, not the website (travadabooks.com).
+# Every page sends "X-Robots-Tag: noindex, nofollow" and a robots meta tag,
+# including public invoice, quote, statement and portal links. Crawling stays
+# allowed so search engines can see the noindex and drop pages already indexed.
+# Switch to "Disallow: /" only once they have dropped out of Google and Bing.
+
+User-agent: *
+Allow: /

@@ -33,7 +33,7 @@ const CATEGORY_TITLES = Object.fromEntries(CATEGORIES.map((category) => [categor
 const POPULAR = ARTICLES.filter((article) => article.popular)
 const LATEST_UPDATES = buildFrontmatterCollection(updateModules, "updates").slice(0, 3)
 
-const POPULAR_SEARCHES = ["Recurring invoice", "Import statement", "Record payment", "Outlook"]
+const POPULAR_SEARCHES = ["Recurring invoice", "Import statement", "Record payment", "Forward receipts"]
 
 const META = "font-mono text-xs tracking-wide text-ink-subtle uppercase"
 // Clickable rows and cards: tint + opacity press, never a scale (CLAUDE.md).
@@ -42,9 +42,9 @@ const PRESSABLE = "transition-colors active:opacity-80 fine-hover:bg-canvas"
 // eslint-disable-next-line react-refresh/only-export-components -- route module convention: meta + default component
 export function meta() {
   return pageMeta({
-    title: "Help Centre — How to Use Travada Books",
+    title: "Help Centre: How to Use Travada Books, Step by Step",
     description:
-      "Step-by-step help for Travada Books: set up your business, send invoices and quotes, import statements, record payments and manage your team. Plus longer guides on keeping business records.",
+      "Step-by-step help for Travada Books: set up your business, send invoices and quotes, import statements, record payments and manage your team.",
     path: "/guides",
     image: ogImage("guides"),
   })
