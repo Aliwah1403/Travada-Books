@@ -16,6 +16,7 @@ export type AppLinkLocation =
   | "pricing"
   | "invoice_generator"
   | "midday_alternative"
+  | "alternative_page"
 
 type AppLinkProps = Omit<ComponentProps<"a">, "href"> & {
   to: AppLinkTarget

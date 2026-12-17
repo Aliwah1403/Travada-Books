@@ -15,6 +15,7 @@ export const OG_PAGES = {
   integrations: { eyebrow: "Integrations", title: "Connect the tools your business runs on." },
   "invoice-generator": { eyebrow: "Free tool", title: "Free invoice generator" },
   "midday-alternative": { eyebrow: "Midday alternative", title: "Looking for a Midday alternative?" },
+  "zoho-books-alternative": { eyebrow: "Zoho Books alternative", title: "Looking for a simpler Zoho Books alternative?" },
   pricing: { eyebrow: "Pricing", title: "Simple pricing, on the way." },
   "who-its-for": { eyebrow: "Who it's for", title: "Built for the person doing everything." },
   about: { eyebrow: "About", title: "We were our own first customer." },
