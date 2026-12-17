@@ -1,4 +1,4 @@
-import { CancelCircleIcon, CheckmarkCircle02Icon, OutlookIcon } from "@travada-books/ui/icons"
+import { CancelCircleIcon, CheckmarkCircle02Icon, Mail01Icon } from "@travada-books/ui/icons"
 
 import { MockButton, MockFrame, MockLabel, MockPanel, MockPanelHeader } from "~/components/feature/mockups/primitives"
 import { revealStep } from "~/components/feature/mockups/reveal"
@@ -23,7 +23,7 @@ export function SuggestedMatchMockup({ className }: { className?: string }) {
       <MockPanel className="mx-auto max-w-md">
         <MockPanelHeader
           title="Kahawa House receipt"
-          aside={<OutlookIcon className="size-4" aria-hidden="true" />}
+          aside={<Mail01Icon className="size-4 text-ink-muted" aria-hidden="true" />}
         />
         <div className="flex flex-col gap-4 p-4">
           {/* The receipt itself, in miniature. */}

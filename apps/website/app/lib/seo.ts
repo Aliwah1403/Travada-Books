@@ -129,7 +129,7 @@ export function softwareApplicationJsonLd(plans: PricingPlan[]): MetaDescriptor 
         "Quote-to-invoice conversion",
         "Bank and mobile money statement import, such as M-Pesa",
         "Automatic transaction categorisation",
-        "Outlook and email-forwarding receipt matching",
+        "Receipt matching by email forwarding or upload",
         "Multi-currency invoicing",
       ],
       isAccessibleForFree: !PRICING_PUBLISHED,
