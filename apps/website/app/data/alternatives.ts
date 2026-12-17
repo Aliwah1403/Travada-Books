@@ -139,7 +139,7 @@ export const ZOHO_BOOKS: Alternative = {
           },
           travada: {
             status: "yes",
-            note: "Through Paystack. Payouts are in KES, to a Kenyan bank or M-Pesa number we check first.",
+            note: "Through Paystack. You add a bank account or M-Pesa number for payouts, and we check it first.",
           },
         },
         {
@@ -274,7 +274,6 @@ export const ZOHO_BOOKS: Alternative = {
       { title: "You want bank feeds", body: "Nothing syncs from your bank in Travada Books. You upload a statement when you want your transactions updated." },
       { title: "You hold stock or bill by the hour", body: "There's no inventory, project tracking or timesheets in Travada Books." },
       { title: "You run things from your phone", body: "Zoho Books has iOS and Android apps. Travada Books runs in the browser." },
-      { title: "You take online payments outside Kenya", body: "Travada Books pays out in KES only for now." },
     ],
   },
   moving: {
