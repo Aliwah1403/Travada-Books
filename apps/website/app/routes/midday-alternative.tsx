@@ -83,7 +83,7 @@ const COMPARISON: ComparisonGroup[] = [
         midday: { status: "yes", note: "Through Stripe." },
         travada: {
           status: "partly",
-          note: "M-Pesa, and cards once enabled on your account, through Paystack. Payouts are in KES to a Kenyan bank or M-Pesa number.",
+          note: "M-Pesa, and cards once enabled on your account, through Paystack.",
         },
       },
     ],
@@ -162,7 +162,7 @@ const MISSING: { title: string; body: string }[] = [
   { title: "Accounting sync", body: "No Xero or QuickBooks connection. You can export CSV or Excel for your accountant." },
   { title: "AI assistant", body: "There's no assistant to ask questions yet." },
   { title: "Chat apps", body: "No Slack, Telegram or iMessage. WhatsApp is listed as coming soon." },
-  { title: "Stripe", body: "Online payments run through Paystack and pay out in Kenya. Stripe is listed as coming soon." },
+  { title: "Stripe", body: "Online payments run through Paystack, by M-Pesa or card. Stripe is listed as coming soon." },
   { title: "Mailbox connection", body: "No direct Gmail or Outlook connection. You forward receipts to your Travada inbox address." },
   { title: "API, CLI and MCP", body: "There's no public way to reach your data from your own code or AI tools yet." },
   { title: "Desktop app", body: "Travada Books runs in the browser." },
